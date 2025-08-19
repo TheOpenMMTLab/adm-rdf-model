@@ -1,0 +1,47 @@
+@prefix adm: <http://frittenburger.de/ontology/adm#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+adm:decisionState a owl:DatatypeProperty ;
+    rdfs:domain adm:Decision ;
+    rdfs:range xsd:string .
+
+adm:decisionText a owl:DatatypeProperty ;
+    rdfs:domain adm:Decision ;
+    rdfs:range xsd:string .
+
+adm:hasOption a owl:ObjectProperty ;
+    rdfs:label "An option for decision"@en ;
+    rdfs:domain adm:Decision ;
+    rdfs:range adm:Option .
+
+adm:hasRationale a owl:ObjectProperty ;
+    rdfs:label "The rationale for the decision."@en ;
+    rdfs:domain adm:Decision ;
+    rdfs:range owl:Thing .
+
+adm:optionText a owl:DatatypeProperty ;
+    rdfs:domain adm:Option ;
+    rdfs:range xsd:string .
+
+adm:selectedOption a owl:ObjectProperty ;
+    rdfs:label "The selected Option"@en ;
+    rdfs:domain adm:Decision ;
+    rdfs:range adm:Option .
+
+<https://gitlab.hpi.de/dfriedenberger/adm> a owl:Ontology ;
+    dcterms:creator <https://www.researchgate.net/profile/Dirk_Friedenberger>,
+        "Dirk Friedenberger" ;
+    dcterms:description "A rdf Ontology for ADM model."@en ;
+    dcterms:identifier "http://frittenburger.de/ontology/adm#" ;
+    dcterms:title "SysML Ontology" ;
+    owl:versionInfo "0.0.1" .
+
+adm:Option a owl:Class ;
+    rdfs:label "An option to a decision."@en .
+
+adm:Decision a owl:Class ;
+    rdfs:label "A decision."@en .
+
